@@ -1,148 +1,83 @@
-# 中北大学论文格式写作 Skill
+# NUC Thesis Format Skill
 
-这是一个用于 Codex 的论文写作与格式核对 skill，面向中北大学软件学院 2026 届毕业设计说明书、中文摘要、英文摘要、参考文献、致谢和外文翻译材料。
+**Codex Skill：面向中北大学软件学院 2026 届毕业设计说明书与外文翻译材料的论文写作约束与 DOCX 格式自动初检工具。**
 
-它的目标不是替代学校模板，而是把学校模板和格式要求转成可执行的写作约束，帮助你在写作、排版和检查时少踩格式坑。
+[![Codex Skill](https://img.shields.io/badge/Codex-Skill-1f232b?style=flat-square)](SKILL.md)
+[![DOCX Auto-Check](https://img.shields.io/badge/Script-DOCX%20Auto--Check-059669?style=flat-square)](#docx-自动初检)
+[![Target: NUC 2026 Thesis](https://img.shields.io/badge/Scope-NUC%202026%20Thesis%20%26%20Translation-3b82f6?style=flat-square)](#核心格式约束速查表)
 
-## 能做什么
+> 本 Skill 将学校官方模板与格式规范转化为可执行写作约束（缺项保留 `【待补：字段名】`，绝不编造信息），不替代 Word/WPS 中的最终人工复核。权威指令见 [`SKILL.md`](SKILL.md) 与 [`references/format-rules.md`](references/format-rules.md)。
 
-- 按学校要求生成或修改毕业设计说明书草稿。
-- 检查中文摘要、英文摘要、关键词、目录、正文、参考文献和致谢是否符合基本格式。
-- 生成或整理外文翻译材料，包括封面、英文原文和中文翻译。
-- 对 `.docx` 文件做自动化初检，提示页边距、页眉、结构顺序、关键词、参考文献数量和常见编号问题。
-- 在缺少姓名、学号、指导教师、参考文献等材料时保留 `【待补：字段名】`，避免编造信息。
+---
 
-## 文件结构
+## 快速安装与调用
 
-```text
-nuc-thesis-format/
-├─ SKILL.md
-├─ README.md
-├─ agents/
-│  └─ openai.yaml
-├─ assets/
-│  ├─ format-summary.png
-│  └─ official-templates/
-├─ references/
-│  └─ format-rules.md
-└─ scripts/
-   └─ check_docx_format.py
+将仓库克隆到 Codex Skills 目录：
+
+```powershell
+git clone https://github.com/YOIMIYA66/nuc-thesis-format.git "$env:USERPROFILE\.codex\skills\nuc-thesis-format"
 ```
 
-- `SKILL.md`：Codex 读取的核心指令，规定写作流程、强制验收项和禁止事项。
-- `references/format-rules.md`：完整格式规则清单，已按用户提供的格式汇总图核对。
-- `scripts/check_docx_format.py`：DOCX 自动化初检脚本。
-- `assets/official-templates/`：学校官方 `.doc` 模板，生成 Word 文件时优先复制模板作为起点。
-- `assets/format-summary.png`：中北大学论文及外文翻译格式要求汇总图，用于人工复核。
-- `agents/openai.yaml`：Codex 中展示 skill 的名称、简介和默认提示。
-
-## 主要格式约束
-
-### 论文全文
-
-- 页边距：上 30mm、下 25mm、左 30mm、右 20mm。
-- 页眉：从目录开始添加 `中北大学2026届毕业设计说明书`，小四号黑体，单倍行距，下方单横线。
-- 页脚：页脚下边距 18mm。
-- 正文：小四号宋体，1.5 倍行距，段前 0 行、段后 0 行。
-- 一级标题：小三号黑体加粗，段前 0.5 行、段后 0.5 行。
-- 二级标题：小四号黑体加粗。
-- 三级标题：小四号黑体，不加粗。
-- 每一章另起一页。
-- 正文页数：除封面、中文摘要、英文摘要、目录外，正文部分不少于 30 页。
-- 查重要求：维普重复率不超过 30%，AIGC 不超过 50%，以当年通知为准。
-
-### 装订顺序
-
-1. 封面
-2. 中文摘要
-3. 英文摘要
-4. 目录
-5. 正文
-6. 参考文献
-7. 致谢
-
-如有主要符号表、附录或优秀毕业设计摘要，按学校模板和实际要求插入。
-
-### 摘要和关键词
-
-- 中文摘要题目：小三号黑体，居中。
-- `摘  要`：小四号黑体，居中。
-- 中文摘要正文：小四号宋体。
-- 中文关键词：3 到 5 个，关键词之间用中文逗号，最后一个关键词后不加标点。
-- 英文摘要字体：Times New Roman。
-- `abstract`：小四号，居中；如官方模板固定为 `Abstract`，以模板样式为准。
-- 英文关键词标识使用 `Keyword`，关键词之间用英文逗号，最后一个关键词后不加标点。
-
-### 目录、正文和页码
-
-- 目录标题：`目   录`，四号黑体，居中，两个字中间空 3 格。
-- 目录从引言、绪论或前言开始，作为正文第 1 章。
-- 目录页码：右下角罗马数字，例如 `第 Ⅰ 页  共 Ⅰ 页`。
-- 正文页码：右下角阿拉伯数字，例如 `第 1 页  共 30 页`。
-- 正文章节编号只使用三级：`1`、`1.1`、`1.1.1`。
-- 三级以下使用 `（1）`、`①` 等规范序号，不使用 `一、二、三` 或 `1）`。
-
-### 图、表、公式和参考文献
-
-- 图题在图下方，表题在表上方。
-- 图、表、公式按章编号，例如 `图1.1`、`表2.3`、`式(4.3)`。
-- 图表号和题名之间空 1 格。
-- 表格必须采用三线表样式；跨页时第二页添加 `续表X.X 表题`，并保留标题栏。
-- 参考文献不少于 20 篇，其中英文文献不少于 5 篇。
-- 参考文献按正文引用顺序排列，正文引用标注使用 `[1]`、`[2]`。
-
-### 外文翻译
-
-- 装订顺序：封面、英文原文、中文翻译。
-- 封面使用外文翻译独立模板。
-- 英文原文可截图插入 Word，但必须整齐、清晰、可读。
-- 中文翻译不少于 3000 字，或不少于 4 页。
-- 页眉统一为 `英文文献及中文翻译`。
-- 除封面外添加页码，右下角显示 `第 1 页  共 4 页`。
-
-## 使用方式
-
-把本目录放到 Codex skills 目录中，例如：
-
-```text
-C:/Users/86198/.codex/skills/nuc-thesis-format
-```
-
-之后可以直接让 Codex 按本 skill 处理论文任务，例如：
+在 Codex 中直接调用：
 
 ```text
 使用 nuc-thesis-format skill，帮我检查这份毕业设计说明书格式。
-```
-
-```text
 使用 nuc-thesis-format skill，按学校格式帮我写中文摘要和英文摘要。
-```
-
-```text
 使用 nuc-thesis-format skill，帮我把外文翻译材料整理成 Word。
 ```
 
+---
+
 ## DOCX 自动初检
 
-检查毕业设计说明书：
+```powershell
+# 检查毕业设计说明书
+python "$env:USERPROFILE\.codex\skills\nuc-thesis-format\scripts\check_docx_format.py" --kind thesis path/to/thesis.docx
 
-```bash
-python C:/Users/86198/.codex/skills/nuc-thesis-format/scripts/check_docx_format.py --kind thesis path/to/file.docx
+# 检查外文翻译材料
+python "$env:USERPROFILE\.codex\skills\nuc-thesis-format\scripts\check_docx_format.py" --kind translation path/to/translation.docx
 ```
 
-检查外文翻译材料：
+| 核检方式 | 覆盖范围 |
+| :--- | :--- |
+| **脚本自动初检**（[`check_docx_format.py`](scripts/check_docx_format.py)） | 页边距、页眉文本与起始位置、装订结构顺序、中英文摘要与关键词分隔符、参考文献数量与常见三级编号问题 |
+| **需 Word / WPS 人工复核** | 官方模板最终视觉呈现、正文实际页数（≥ 30 页）、分页与自动目录、页码域渲染、三线表跨页续表、打印效果、维普重复率（≤ 30%）与 AIGC 率（≤ 50%） |
 
-```bash
-python C:/Users/86198/.codex/skills/nuc-thesis-format/scripts/check_docx_format.py --kind translation path/to/file.docx
+---
+
+## 核心格式约束速查表
+
+已按 [`assets/format-summary.png`](assets/format-summary.png)（《中北大学论文及外文翻译格式要求汇总》）逐项核对：
+
+| 规范模块 | 核心要求 |
+| :--- | :--- |
+| **页面与页眉页脚** | 页边距上 `30 mm` / 下 `25 mm` / 左 `30 mm` / 右 `20 mm`，页脚下边距 `18 mm`；**从目录起**加页眉 `中北大学2026届毕业设计说明书`（小四黑体、单倍行距、下方单横线），封面与中英文摘要无页眉页码 |
+| **装订顺序** | `1. 封面` → `2. 中文摘要` → `3. 英文摘要` → `4. 目录` → `5. 正文` → `6. 参考文献` → `7. 致谢`（按需插入符号表、附录或优秀摘要） |
+| **正文与三级标题** | 正文小四宋体、`1.5` 倍行距、段前段后 `0` 行、不少于 `30` 页；一级小三黑体加粗（段前后 `0.5` 行、每章另起一页），二级小四黑体加粗，三级小四黑体不加粗 |
+| **编号层级** | 章节仅用三级 `1` / `1.1` / `1.1.1`；三级以下使用 `（1）`、`①`，禁止 `一、二、三` 或 `1）` |
+| **中英文摘要** | 中文题目小三黑体居中、`摘  要` 小四黑体居中、关键词 `3–5` 个用中文逗号隔开末尾无标点；英文采用 `Times New Roman`，关键词标识 `Keyword` 用英文逗号隔开末尾无标点 |
+| **目录与页码** | 标题 `目   录`（四号黑体居中，中间空 3 格），从引言/绪论开始为第 1 章；目录页码右下角罗马数字（`第 Ⅰ 页  共 Ⅰ 页`），正文阿拉伯数字（`第 1 页  共 30 页`） |
+| **图表、公式与文献** | 图题在下、表题在上，按章编号（`图1.1` / `表2.3` / `式(4.3)`，编号与题名空 1 格）；三线表跨页加 `续表X.X 表题`；参考文献 `≥ 20` 篇（含英文 `≥ 5` 篇），按引用顺序 `[1]` 标注 |
+| **外文翻译材料** | 装订顺序为封面 → 英文原文 → 中文翻译（`≥ 3000` 字或 `≥ 4` 页）；独立外文翻译封面模板；页眉统一为 `英文文献及中文翻译`；除封面外右下角加页码（`第 1 页  共 4 页`） |
+
+---
+
+## 仓库结构与官方模板
+
+<details>
+<summary><strong>展开查看目录结构与内置官方模板清单</strong></summary>
+
+```text
+nuc-thesis-format/
+├── SKILL.md                    # Codex 核心指令、强制验收项与禁止事项
+├── agents/openai.yaml          # Skill 展示名称与默认提示
+├── references/format-rules.md  # 完整逐条格式规则清单
+├── scripts/check_docx_format.py# DOCX 自动化初检脚本
+└── assets/
+    ├── format-summary.png      # 中北大学论文及外文翻译格式汇总参考图
+    └── official-templates/     # 9 份学校官方 .doc 模板（生成 Word 时优先复制为起点）
 ```
 
-脚本只能做初检，不能完全替代 Word/WPS 中的人工复核。页数、分页、页码显示、自动目录、打印效果、查重率和 AIGC 率仍需要人工确认。
+> 查重率（维普 ≤ 30%）与 AIGC 率（≤ 50%）要求以学院当年最新通知为准。
 
-## 格式核对结果
-
-已按图片《中北大学论文及外文翻译格式要求汇总》重新核对：
-
-- 已覆盖：页边距、页眉页脚、装订顺序、封面、中文摘要、英文摘要、目录、正文标题、图表公式、参考文献、致谢、外文翻译顺序和页码要求。
-- 已修正：英文关键词分隔符按图片统一为英文逗号。
-- 已补充：目录页从此处开始添加论文页眉，封面、中文摘要和英文摘要不添加页眉页码。
-- 仍需人工确认：官方模板最终视觉效果、Word 自动目录、分页、页数、页码域、打印效果、查重率和 AIGC 检测结果。
+</details>
